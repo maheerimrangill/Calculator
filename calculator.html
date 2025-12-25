@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Calculator & Currency Converter</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Roboto Slab', serif;
+        background: linear-gradient(135deg, #f0c27b, #4b1248);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 10px;
+    }
+    .container {
+        text-align: center;
+        background: rgba(0,0,0,0.3);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.7);
+        border: 3px solid #ffd200;
+        max-width: 400px;
+        width: 100%;
+    }
+    h1 {
+        font-size: 40px;
+        text-shadow: 2px 2px 10px #000;
+        margin-bottom: 30px;
+    }
+    .luxury-btn {
+        background: linear-gradient(to right, #f7971e, #ffd200);
+        color: #4b1248;
+        font-size: 22px;
+        padding: 20px 30px;
+        margin: 15px 0;
+        border: 2px solid #fff;
+        border-radius: 20px;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        transition: 0.3s;
+        font-weight: bold;
+        width: 90%;
+        max-width: 300px;
+    }
+    .luxury-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+    }
+
+    .calculator, .currency {
+        display: none;
+        margin-top: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        border: 2px solid #ffd200;
+    }
+
+    input {
+        width: 100%;
+        padding: 18px;
+        font-size: 22px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        border: 2px solid #ffd200;
+        text-align: right;
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .calc-btn {
+        padding: 18px 25px;
+        font-size: 20px;
+        margin: 5px;
+        border-radius: 15px;
+        border: 2px solid #fff;
+        cursor: pointer;
+        background: linear-gradient(to top, #ffd200, #f7971e);
+        color: #4b1248;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        transition: 0.2s;
+        font-weight: bold;
+        min-width: 60px;
+    }
+
+    .calc-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    }
+
+    .calc-row {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .currency-btns button {
+        margin: 10px 0;
+        padding: 15px 20px;
+        font-size: 18px;
+        border-radius: 15px;
+        border: 2px solid #fff;
+        cursor: pointer;
+        background: linear-gradient(to top, #ffd200, #f7971e);
+        color: #4b1248;
+        font-weight: bold;
+        transition: 0.3s;
+        width: 90%;
+        max-width: 250px;
+    }
+
+    .currency-btns button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 32px;
+        }
+        .luxury-btn {
+            font-size: 20px;
+            padding: 18px 20px;
+        }
+        .calc-btn {
+            padding: 16px 20px;
+            font-size: 18px;
+            min-width: 50px;
+        }
+        input {
+            font-size: 20px;
+            padding: 16px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Luxury Tools</h1>
+    <button class="luxury-btn" onclick="showCalculator()">Calculator</button>
+    <button class="luxury-btn" onclick="showCurrency()">Currency Exchanger</button>
+
+    <div class="calculator" id="calculator">
+        <input type="text" id="calcInput" placeholder="0" readonly>
+        <div class="calc-row">
+            <button class="calc-btn" onclick="press('1')">1</button>
+            <button class="calc-btn" onclick="press('2')">2</button>
+            <button class="calc-btn" onclick="press('3')">3</button>
+            <button class="calc-btn" onclick="press('+')">+</button>
+        </div>
+        <div class="calc-row">
+            <button class="calc-btn" onclick="press('4')">4</button>
+            <button class="calc-btn" onclick="press('5')">5</button>
+            <button class="calc-btn" onclick="press('6')">6</button>
+            <button class="calc-btn" onclick="press('-')">-</button>
+        </div>
+        <div class="calc-row">
+            <button class="calc-btn" onclick="press('7')">7</button>
+            <button class="calc-btn" onclick="press('8')">8</button>
+            <button class="calc-btn" onclick="press('9')">9</button>
+            <button class="calc-btn" onclick="press('*')">*</button>
+        </div>
+        <div class="calc-row">
+            <button class="calc-btn" onclick="press('0')">0</button>
+            <button class="calc-btn" onclick="press('.')">.</button>
+            <button class="calc-btn" onclick="calculate()">=</button>
+            <button class="calc-btn" onclick="press('/')">/</button>
+        </div>
+        <button class="calc-btn" onclick="clearInput()" style="width: 95%">Clear</button>
+    </div>
+
+    <div class="currency" id="currency">
+        <h2>Currency Options</h2>
+        <div class="currency-btns">
+            <button onclick="window.location.href='YOUR_PKR_TO_USD_LINK'">PKR to Dollar</button>
+            <button onclick="window.location.href='YOUR_USD_TO_PKR_LINK'">Dollar to PKR</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showCalculator() {
+        document.getElementById('calculator').style.display = 'block';
+        document.getElementById('currency').style.display = 'none';
+    }
+
+    function showCurrency() {
+        document.getElementById('calculator').style.display = 'none';
+        document.getElementById('currency').style.display = 'block';
+    }
+
+    let input = document.getElementById('calcInput');
+
+    function press(value) {
+        input.value += value;
+    }
+
+    function calculate() {
+        try {
+            input.value = eval(input.value);
+        } catch (e) {
+            input.value = 'Error';
+        }
+    }
+
+    function clearInput() {
+        input.value = '';
+    }
+</script>
+</body>
+</html>
